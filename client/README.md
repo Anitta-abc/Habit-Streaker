@@ -1,4 +1,10 @@
 # HabitTracker
+## Project Structure
+
+```text
+habit-tracker/
+├── client/   # React frontend
+└── server/   # Express API and MongoDB backend
 
 HabitTracker is a timezone-aware habit tracker. The React client talks to the Express API in the sibling `server` project.
 
