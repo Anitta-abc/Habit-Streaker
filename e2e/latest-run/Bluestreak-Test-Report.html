@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluestreak Test Report — PASSED — Dec 23, 2026, 3:40 AM</title>
+<style>
+  :root { --blue:#2563eb; --blue-d:#1e40af; --blue-s:#eff6ff; --text:#0f1d3a; --muted:#5d6d8c; --border:#e2eaf8; --red:#dc2626; --red-s:#fef2f2; --green:#059669; --green-s:#ecfdf5; --amber:#b45309; --amber-s:#fffbeb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background:#f3f7ff; color:var(--text); line-height:1.5; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+  .hero { background: linear-gradient(125deg, #1e40af, #2563eb 60%, #60a5fa); color:#fff; border-radius:20px; padding:28px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; box-shadow:0 20px 40px -24px rgba(37,99,235,.6); }
+  .hero h1 { margin:0 0 4px; font-size:26px; }
+  .hero p { margin:0; opacity:.9; }
+  .verdict { font-weight:800; font-size:15px; padding:10px 18px; border-radius:999px; background:rgba(16,185,129,.25); border:1px solid rgba(255,255,255,.4); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+  button { font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--border); background:#fff; color:var(--blue); font-weight:650; padding:9px 16px; }
+  button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin:18px 0; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
+  .card small { color:var(--muted); font-weight:650; text-transform:uppercase; font-size:11.5px; letter-spacing:.04em; }
+  .card strong { display:block; font-size:28px; }
+  .card.pass strong { color:var(--green); } .card.fail strong { color:var(--red); } .card.flaky strong { color:var(--amber); }
+  .bar { height:10px; border-radius:999px; background:#e5e7eb; overflow:hidden; display:flex; margin-top:6px; }
+  .bar i { display:block; height:100%; }
+  section { margin-top:28px; }
+  h2 { font-size:19px; margin:0 0 12px; display:flex; gap:8px; align-items:center; }
+  .count { font-size:12px; background:var(--blue-s); color:var(--blue-d); padding:2px 9px; border-radius:999px; }
+  .bug { background:#fff; border:1px solid #fecaca; border-left:5px solid var(--red); border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+  .bug.flaky { border-color:#fde68a; border-left-color:#f59e0b; }
+  .bug header { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .bug h3 { margin:0; font-size:16.5px; flex:1; }
+  .bug h4 { margin:16px 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .bug-no { background:var(--red); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:6px; }
+  .bug.flaky .bug-no { background:#f59e0b; }
+  .where { color:var(--muted); font-size:13px; margin:6px 0 0; }
+  pre { white-space:pre-wrap; word-break:break-word; font-family: Consolas, "Cascadia Code", monospace; font-size:12.5px; border-radius:10px; padding:12px 14px; margin:6px 0; max-height:420px; overflow:auto; }
+  pre.error { background:var(--red-s); color:#7f1d1d; border:1px solid #fecaca; }
+  pre.log { background:#0f172a; color:#e2e8f0; }
+  .steps { margin:0; padding-left:22px; font-size:13px; font-family: Consolas, monospace; }
+  .steps li { white-space:pre; } .steps li span { color:var(--muted); font-size:11px; } .steps li.fail { color:var(--red); font-weight:700; }
+  .shot { max-width:100%; border:1px solid var(--border); border-radius:10px; }
+  details { margin-top:10px; } summary { cursor:pointer; color:var(--blue); font-weight:650; }
+  code { font-family: Consolas, monospace; font-size:12.5px; background:var(--blue-s); padding:1px 6px; border-radius:5px; }
+  .chip { font-size:11.5px; font-weight:650; background:var(--blue-s); color:var(--blue-d); padding:2px 9px; border-radius:999px; white-space:nowrap; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:13.5px; vertical-align:top; }
+  th { background:var(--blue-s); color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td small { display:block; color:var(--muted); font-size:12px; }
+  td.num { white-space:nowrap; text-align:right; }
+  .muted { color:var(--muted); }
+  .good { background:var(--green-s); border:1px solid #a7f3d0; color:#065f46; border-radius:14px; padding:16px 18px; font-weight:650; }
+  .search { width:100%; max-width:360px; padding:9px 12px; border-radius:10px; border:1px solid var(--border); font:inherit; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 20px; color:var(--muted); font-size:13px; }
+  .hidden { display:none !important; }
+  @media print { .actions, .search { display:none; } body { background:#fff; } .bug { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Bluestreak — Test Report</h1>
+      <p>Dec 23, 2026, 3:40 AM · took 1 min 6 s · 36 tests</p>
+    </div>
+    <span class="verdict">✅ All tests passed</span>
+  </div>
+
+  <div class="actions">
+    <button class="primary" type="button" onclick="downloadHtml()">⬇ Download this report</button>
+    <button type="button" onclick="downloadCsv()">⬇ Export results (CSV)</button>
+    <button type="button" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+
+  <div class="cards">
+    <div class="card"><small>Total</small><strong>36</strong></div>
+    <div class="card pass"><small>Passed</small><strong>36</strong></div>
+    <div class="card fail"><small>Failed (bugs)</small><strong>0</strong></div>
+    <div class="card flaky"><small>Flaky</small><strong>0</strong></div>
+    <div class="card"><small>Skipped</small><strong>0</strong></div>
+    <div class="card"><small>Pass rate</small><strong>100%</strong>
+      <div class="bar"><i style="width:100%;background:var(--green)"></i><i style="width:0%;background:#f59e0b"></i><i style="width:0%;background:var(--red)"></i></div>
+    </div>
+  </div>
+  <div class="meta">
+    <span>App: http://localhost:5173</span><span>API: http://localhost:5000/api</span>
+    <span>Browsers: desktop-chrome, mobile</span><span>Run status: passed</span>
+  </div>
+
+  <section>
+    <input class="search" type="search" placeholder="Search tests, files or errors…" oninput="filterAll(this.value)">
+  </section>
+
+  <section>
+    <h2>🐞 Bugs found <span class="count">0</span></h2>
+    <div class="good">No bugs found in this run. Every test that ran passed. 🎉</div>
+  </section>
+
+  
+
+  <section>
+    <h2>✅ Passed tests <span class="count">36</span></h2>
+    <table><thead><tr><th></th><th>Test</th><th>Browser</th><th>File</th><th>Time</th></tr></thead><tbody>
+      <tr data-search="a new user can create an account and lands on the dashboard  auth.spec.ts">
+        <td>✅</td><td><strong>a new user can create an account and lands on the dashboard</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>auth.spec.ts:4</code></td><td class="num">7.9 s</td>
+      </tr>
+      <tr data-search="add a habit, check in, and undo  habits.spec.ts">
+        <td>✅</td><td><strong>add a habit, check in, and undo</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:8</code></td><td class="num">8.1 s</td>
+      </tr>
+      <tr data-search="duplicate habit names are rejected with a friendly message  habits.spec.ts">
+        <td>✅</td><td><strong>duplicate habit names are rejected with a friendly message</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:31</code></td><td class="num">3.8 s</td>
+      </tr>
+      <tr data-search="an existing user can sign in and sign out  auth.spec.ts">
+        <td>✅</td><td><strong>an existing user can sign in and sign out</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>auth.spec.ts:25</code></td><td class="num">4.0 s</td>
+      </tr>
+      <tr data-search="a wrong password shows a clear error and stays on the sign-in page  auth.spec.ts">
+        <td>✅</td><td><strong>a wrong password shows a clear error and stays on the sign-in page</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>auth.spec.ts:36</code></td><td class="num">2.4 s</td>
+      </tr>
+      <tr data-search="edit a habit name and description  habits.spec.ts">
+        <td>✅</td><td><strong>edit a habit name and description</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:39</code></td><td class="num">3.3 s</td>
+      </tr>
+      <tr data-search="the password can be shown and hidden  auth.spec.ts">
+        <td>✅</td><td><strong>the password can be shown and hidden</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>auth.spec.ts:45</code></td><td class="num">1.4 s</td>
+      </tr>
+      <tr data-search="an expired or invalid session sends the user back to sign in with a message  auth.spec.ts">
+        <td>✅</td><td><strong>an expired or invalid session sends the user back to sign in with a message</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>auth.spec.ts:54</code></td><td class="num">2.0 s</td>
+      </tr>
+      <tr data-search="a habit scheduled on other days shows &quot;not scheduled today&quot; and does not count today  habits.spec.ts">
+        <td>✅</td><td><strong>a habit scheduled on other days shows &quot;Not scheduled today&quot; and does not count today</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:51</code></td><td class="num">3.3 s</td>
+      </tr>
+      <tr data-search="a check-in appears in history as on time with an undo button  history.spec.ts">
+        <td>✅</td><td><strong>a check-in appears in history as On Time with an Undo button</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>history.spec.ts:5</code></td><td class="num">2.9 s</td>
+      </tr>
+      <tr data-search="presets set the schedule (weekdays / weekends / every day)  habits.spec.ts">
+        <td>✅</td><td><strong>presets set the schedule (Weekdays / Weekends / Every day)</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:70</code></td><td class="num">2.8 s</td>
+      </tr>
+      <tr data-search="the status guide explains every status  history.spec.ts">
+        <td>✅</td><td><strong>the status guide explains every status</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>history.spec.ts:18</code></td><td class="num">2.6 s</td>
+      </tr>
+      <tr data-search="time of day groups habits into coloured sections  habits.spec.ts">
+        <td>✅</td><td><strong>time of day groups habits into coloured sections</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:82</code></td><td class="num">2.5 s</td>
+      </tr>
+      <tr data-search="a rest day shows in history and can be undone there  history.spec.ts">
+        <td>✅</td><td><strong>a rest day shows in history and can be undone there</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>history.spec.ts:27</code></td><td class="num">3.8 s</td>
+      </tr>
+      <tr data-search="pause a habit, see it in paused habits, then resume it  habits.spec.ts">
+        <td>✅</td><td><strong>pause a habit, see it in Paused habits, then resume it</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:91</code></td><td class="num">4.0 s</td>
+      </tr>
+      <tr data-search="delete a habit after confirming  habits.spec.ts">
+        <td>✅</td><td><strong>delete a habit after confirming</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:108</code></td><td class="num">3.7 s</td>
+      </tr>
+      <tr data-search="export csv downloads the history as a spreadsheet file  history.spec.ts">
+        <td>✅</td><td><strong>Export CSV downloads the history as a spreadsheet file</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>history.spec.ts:38</code></td><td class="num">4.4 s</td>
+      </tr>
+      <tr data-search="a quick starter can be added in one tap  habits.spec.ts">
+        <td>✅</td><td><strong>a quick starter can be added in one tap</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:119</code></td><td class="num">2.9 s</td>
+      </tr>
+      <tr data-search="the status filter narrows the table  history.spec.ts">
+        <td>✅</td><td><strong>the status filter narrows the table</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>history.spec.ts:54</code></td><td class="num">3.0 s</td>
+      </tr>
+      <tr data-search="the &quot;how bluestreak works&quot; guide can be hidden and reopened  habits.spec.ts">
+        <td>✅</td><td><strong>the &quot;How Bluestreak works&quot; guide can be hidden and reopened</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>habits.spec.ts:127</code></td><td class="num">3.3 s</td>
+      </tr>
+      <tr data-search="update the display name  profile.spec.ts">
+        <td>✅</td><td><strong>update the display name</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>profile.spec.ts:4</code></td><td class="num">3.2 s</td>
+      </tr>
+      <tr data-search="dark mode can be switched on and is remembered  profile.spec.ts">
+        <td>✅</td><td><strong>dark mode can be switched on and is remembered</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>profile.spec.ts:13</code></td><td class="num">4.7 s</td>
+      </tr>
+      <tr data-search="arrows change the order and it is saved after a reload  reorder.spec.ts">
+        <td>✅</td><td><strong>arrows change the order and it is saved after a reload</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>reorder.spec.ts:4</code></td><td class="num">4.8 s</td>
+      </tr>
+      <tr data-search="picking a time of day in reorder mode moves the habit to that section  reorder.spec.ts">
+        <td>✅</td><td><strong>picking a time of day in reorder mode moves the habit to that section</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>reorder.spec.ts:21</code></td><td class="num">4.4 s</td>
+      </tr>
+      <tr data-search="change password (wrong current password is rejected)  profile.spec.ts">
+        <td>✅</td><td><strong>change password (wrong current password is rejected)</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>profile.spec.ts:23</code></td><td class="num">5.3 s</td>
+      </tr>
+      <tr data-search="cancel leaves the order unchanged  reorder.spec.ts">
+        <td>✅</td><td><strong>cancel leaves the order unchanged</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>reorder.spec.ts:36</code></td><td class="num">3.7 s</td>
+      </tr>
+      <tr data-search="&quot;download my history&quot; on the profile page saves a csv  profile.spec.ts">
+        <td>✅</td><td><strong>&quot;Download my history&quot; on the profile page saves a CSV</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>profile.spec.ts:39</code></td><td class="num">3.4 s</td>
+      </tr>
+      <tr data-search="taking a rest day locks check-ins for every habit and shows how many are left  rest-days.spec.ts">
+        <td>✅</td><td><strong>taking a rest day locks check-ins for every habit and shows how many are left</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>rest-days.spec.ts:4</code></td><td class="num">4.1 s</td>
+      </tr>
+      <tr data-search="delete the account permanently  profile.spec.ts">
+        <td>✅</td><td><strong>delete the account permanently</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>profile.spec.ts:49</code></td><td class="num">3.7 s</td>
+      </tr>
+      <tr data-search="requests without a token are refused  security.spec.ts">
+        <td>✅</td><td><strong>requests without a token are refused</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>security.spec.ts:5</code></td><td class="num">755 ms</td>
+      </tr>
+      <tr data-search="another user cannot read, change or delete someone else's data  security.spec.ts">
+        <td>✅</td><td><strong>another user cannot read, change or delete someone else's data</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>security.spec.ts:10</code></td><td class="num">2.0 s</td>
+      </tr>
+      <tr data-search="new habits can still be added on a rest day, but not checked in  rest-days.spec.ts">
+        <td>✅</td><td><strong>new habits can still be added on a rest day, but not checked in</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>rest-days.spec.ts:24</code></td><td class="num">2.9 s</td>
+      </tr>
+      <tr data-search="bad input is rejected with 400, not a server error  security.spec.ts">
+        <td>✅</td><td><strong>bad input is rejected with 400, not a server error</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>security.spec.ts:31</code></td><td class="num">734 ms</td>
+      </tr>
+      <tr data-search="undoing the rest day turns check-ins back on  rest-days.spec.ts">
+        <td>✅</td><td><strong>undoing the rest day turns check-ins back on</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>rest-days.spec.ts:43</code></td><td class="num">2.9 s</td>
+      </tr>
+      <tr data-search="only 2 rest days per month are allowed  rest-days.spec.ts">
+        <td>✅</td><td><strong>only 2 rest days per month are allowed</strong><small></small></td>
+        <td><span class="chip">desktop-chrome</span></td><td><code>rest-days.spec.ts:54</code></td><td class="num">1.2 s</td>
+      </tr>
+      <tr data-search="bottom navigation works and habits can be checked in on a phone @mobile  mobile.spec.ts">
+        <td>✅</td><td><strong>bottom navigation works and habits can be checked in on a phone @mobile</strong><small></small></td>
+        <td><span class="chip">mobile</span></td><td><code>mobile.spec.ts:5</code></td><td class="num">2.9 s</td>
+      </tr></tbody></table>
+  </section>
+
+  
+
+  <section class="muted">
+    <p>Need more detail? Playwright's step-by-step report (with traces) is in <code>reports/playwright-html</code>. Open it with <code>npm run report:trace</code> in the <code>e2e</code> folder.</p>
+  </section>
+</div>
+
+<script type="application/json" id="report-data">[{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a new user can create an account and lands on the dashboard","file":"auth.spec.ts:4","duration":"7.9 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"add a habit, check in, and undo","file":"habits.spec.ts:8","duration":"8.1 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"duplicate habit names are rejected with a friendly message","file":"habits.spec.ts:31","duration":"3.8 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"an existing user can sign in and sign out","file":"auth.spec.ts:25","duration":"4.0 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a wrong password shows a clear error and stays on the sign-in page","file":"auth.spec.ts:36","duration":"2.4 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"edit a habit name and description","file":"habits.spec.ts:39","duration":"3.3 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"the password can be shown and hidden","file":"auth.spec.ts:45","duration":"1.4 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"an expired or invalid session sends the user back to sign in with a message","file":"auth.spec.ts:54","duration":"2.0 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a habit scheduled on other days shows \"Not scheduled today\" and does not count today","file":"habits.spec.ts:51","duration":"3.3 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a check-in appears in history as On Time with an Undo button","file":"history.spec.ts:5","duration":"2.9 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"presets set the schedule (Weekdays / Weekends / Every day)","file":"habits.spec.ts:70","duration":"2.8 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"the status guide explains every status","file":"history.spec.ts:18","duration":"2.6 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"time of day groups habits into coloured sections","file":"habits.spec.ts:82","duration":"2.5 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a rest day shows in history and can be undone there","file":"history.spec.ts:27","duration":"3.8 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"pause a habit, see it in Paused habits, then resume it","file":"habits.spec.ts:91","duration":"4.0 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"delete a habit after confirming","file":"habits.spec.ts:108","duration":"3.7 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"Export CSV downloads the history as a spreadsheet file","file":"history.spec.ts:38","duration":"4.4 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"a quick starter can be added in one tap","file":"habits.spec.ts:119","duration":"2.9 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"the status filter narrows the table","file":"history.spec.ts:54","duration":"3.0 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"the \"How Bluestreak works\" guide can be hidden and reopened","file":"habits.spec.ts:127","duration":"3.3 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"update the display name","file":"profile.spec.ts:4","duration":"3.2 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"dark mode can be switched on and is remembered","file":"profile.spec.ts:13","duration":"4.7 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"arrows change the order and it is saved after a reload","file":"reorder.spec.ts:4","duration":"4.8 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"picking a time of day in reorder mode moves the habit to that section","file":"reorder.spec.ts:21","duration":"4.4 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"change password (wrong current password is rejected)","file":"profile.spec.ts:23","duration":"5.3 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"cancel leaves the order unchanged","file":"reorder.spec.ts:36","duration":"3.7 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"\"Download my history\" on the profile page saves a CSV","file":"profile.spec.ts:39","duration":"3.4 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"taking a rest day locks check-ins for every habit and shows how many are left","file":"rest-days.spec.ts:4","duration":"4.1 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"delete the account permanently","file":"profile.spec.ts:49","duration":"3.7 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"requests without a token are refused","file":"security.spec.ts:5","duration":"755 ms","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"another user cannot read, change or delete someone else's data","file":"security.spec.ts:10","duration":"2.0 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"new habits can still be added on a rest day, but not checked in","file":"rest-days.spec.ts:24","duration":"2.9 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"bad input is rejected with 400, not a server error","file":"security.spec.ts:31","duration":"734 ms","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"undoing the rest day turns check-ins back on","file":"rest-days.spec.ts:43","duration":"2.9 s","error":""},{"outcome":"passed","project":"desktop-chrome","suite":"","title":"only 2 rest days per month are allowed","file":"rest-days.spec.ts:54","duration":"1.2 s","error":""},{"outcome":"passed","project":"mobile","suite":"","title":"bottom navigation works and habits can be checked in on a phone @mobile","file":"mobile.spec.ts:5","duration":"2.9 s","error":""}]</script>
+<script>
+  function save(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  var stamp = "2026-12-22_22-10";
+  function downloadHtml() { save('Bluestreak-Test-Report-' + stamp + '.html', '<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'text/html'); }
+  function downloadCsv() {
+    var rows = JSON.parse(document.getElementById('report-data').textContent);
+    var cell = function (v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var lines = [['Result', 'Browser', 'Suite', 'Test', 'File', 'Duration', 'Error']].concat(rows.map(function (r) { return [r.outcome, r.project, r.suite, r.title, r.file, r.duration, r.error]; }));
+    save('Bluestreak-Test-Results-' + stamp + '.csv', '\uFEFF' + lines.map(function (l) { return l.map(cell).join(','); }).join('\r\n'), 'text/csv');
+  }
+  function filterAll(q) {
+    q = q.trim().toLowerCase();
+    document.querySelectorAll('[data-search]').forEach(function (el) { el.classList.toggle('hidden', q && el.getAttribute('data-search').indexOf(q) === -1); });
+  }
+</script>
+</body>
+</html>
