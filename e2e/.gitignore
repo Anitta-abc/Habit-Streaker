@@ -1,0 +1,6 @@
+node_modules/
+reports/
+test-results/
+blob-report/
+playwright/.cache/
+scheduled-run.cmd

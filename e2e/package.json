@@ -1,0 +1,21 @@
+{
+  "name": "bluestreak-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "End-to-end Playwright tests for the Bluestreak habit tracker.",
+  "type": "module",
+  "scripts": {
+    "test": "node run-tests.mjs",
+    "test:headed": "node run-tests.mjs --headed",
+    "test:quiet": "node run-tests.mjs --no-open",
+    "report": "node run-tests.mjs --open-only",
+    "report:trace": "playwright show-report reports/playwright-html",
+    "schedule": "node schedule.mjs",
+    "publish-report": "node publish-report.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}

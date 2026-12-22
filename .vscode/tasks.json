@@ -1,0 +1,64 @@
+{
+  // Run from VS Code: Terminal → Run Task… (or Ctrl+Shift+P → "Tasks: Run Task")
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "E2E: Run all tests + open report",
+      "type": "shell",
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Run all tests (watch the browser)",
+      "type": "shell",
+      "command": "npm run test:headed",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Open last report",
+      "type": "shell",
+      "command": "npm run report",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Publish last run for GitHub",
+      "type": "shell",
+      "command": "npm run publish-report",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Schedule daily run",
+      "type": "shell",
+      "command": "npm run schedule -- daily ${input:scheduleTime}",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Schedule status",
+      "type": "shell",
+      "command": "npm run schedule -- status",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    },
+    {
+      "label": "E2E: Remove schedule",
+      "type": "shell",
+      "command": "npm run schedule -- remove",
+      "options": { "cwd": "${workspaceFolder}/e2e" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "scheduleTime",
+      "type": "promptString",
+      "description": "Run the tests every day at (24-hour, e.g. 09:00)",
+      "default": "09:00"
+    }
+  ]
+}
