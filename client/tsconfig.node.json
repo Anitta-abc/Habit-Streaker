@@ -21,3 +21,6 @@
   },
   "include": ["vite.config.ts"]
 }
+//Connects the application and Node TypeScript configurations.
+//Used for Vite configuration and Node-related files.
+
