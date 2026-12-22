@@ -1,0 +1,14 @@
+# Secrets: never commit real environment files (each project keeps a .env.example)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local tool settings
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+*.log

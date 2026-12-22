@@ -1,3 +1,63 @@
+/* ---------- Design tokens: blue & white (light) / deep navy (dark) ---------- */
+:root {
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+
+  --bg: #f2f6ff;
+  --surface: #ffffff;
+  --surface-2: #f7faff;
+  --border: #e2eaf8;
+  --border-strong: #cddaf3;
+  --text: #0f1d3a;
+  --muted: #5d6d8c;
+  --primary: var(--blue-600);
+  --primary-strong: var(--blue-700);
+  --primary-soft: #e8f0ff;
+  --primary-soft-text: var(--blue-700);
+  --danger: #dc2626;
+  --danger-soft: #fdecec;
+  --warn-soft: #fff7e6;
+  --warn-text: #8a5300;
+  --ring-track: #e3ecfd;
+  --shadow-sm: 0 1px 2px rgba(15, 40, 100, 0.06);
+  --shadow: 0 6px 24px -8px rgba(30, 64, 175, 0.18);
+  --shadow-lg: 0 24px 60px -20px rgba(30, 64, 175, 0.35);
+  --radius: 16px;
+  --radius-sm: 10px;
+  color-scheme: light;
+}
+
+:root.dark-theme {
+  --bg: #0a1325;
+  --surface: #101c34;
+  --surface-2: #14233f;
+  --border: #1f3157;
+  --border-strong: #2b4271;
+  --text: #e7eeff;
+  --muted: #94a6c9;
+  --primary: var(--blue-500);
+  --primary-strong: var(--blue-400);
+  --primary-soft: #172c55;
+  --primary-soft-text: var(--blue-300);
+  --danger: #f87171;
+  --danger-soft: #3a1a24;
+  --warn-soft: #3a2c12;
+  --warn-text: #fcd38d;
+  --ring-track: #1d3058;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after {
@@ -13,19 +73,26 @@ body,
 }
 
 body {
-  font-family: "Segoe UI", system-ui, Roboto, sans-serif;
-  background: #f9fafb;
-  color: #111827;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
 }
 
 button,
 input,
 select {
-  font-family: inherit;
+  font: inherit;
+  color: inherit;
 }
 
 button {
+  cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
 
@@ -35,12 +102,17 @@ button:active:not(:disabled) {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
-input:focus,
-select:focus,
-button:focus-visible {
-  outline: 2px solid #a7f3d0;
+:focus-visible {
+  outline: 3px solid var(--blue-300);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
