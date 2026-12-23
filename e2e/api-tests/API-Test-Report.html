@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Bluestreak · API Test Report</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2360a5fa'/%3E%3Cstop offset='.55' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='13' fill='url(%23g)'/%3E%3Cpath d='M12.5 25.5 20 33 35.5 16.5' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --bg:#f1f6fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI", Inter, system-ui, -apple-system, Roboto, sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 40px; }
+  code { font-family:Consolas, "Cascadia Mono", ui-monospace, monospace; font-size:13px; background:#eef2ff; color:#1e3a8a; padding:1px 6px; border-radius:6px; white-space:nowrap; }
+  .hero { background:linear-gradient(125deg, #1e40af, #2563eb 60%, #60a5fa); color:#fff; border-radius:20px; padding:26px 28px; display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; box-shadow:0 20px 40px -24px rgba(37,99,235,.6); }
+  .brand { display:flex; gap:16px; align-items:center; flex:1 1 560px; min-width:0; }
+  .logo { width:58px; height:58px; flex:none; border-radius:16px; background:rgba(255,255,255,.18); padding:5px; }
+  .eyebrow { margin:0; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.85; }
+  h1 { margin:2px 0 4px; font-size:30px; line-height:1.15; }
+  .sub { margin:0; opacity:.92; max-width:660px; }
+  .verdict { background:#fff; color:#047857; font-weight:800; font-size:18px; border-radius:999px; padding:10px 20px; white-space:nowrap; }
+  .tiles { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; margin:18px 0; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+  .tile span { display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .tile b { display:block; font-size:26px; line-height:1.3; }
+  .tile.good b { color:#047857; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:0 0 16px; }
+  h2 { margin:0 0 12px; font-size:19px; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:9px 10px; border-bottom:1px solid #f1f5f9; vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td code { white-space:normal; }
+  .prove td:first-child { font-weight:700; white-space:nowrap; }
+  .prove td:nth-child(4), .prove td:last-child, .req td:nth-child(2), .req.sent td:nth-child(3) { white-space:nowrap; }
+  .m { display:inline-block; min-width:58px; text-align:center; font:700 11px/1 Consolas, ui-monospace, monospace; padding:5px 6px; border-radius:6px; margin-right:6px; }
+  .get { background:#dbeafe; color:#1d4ed8; } .post { background:#d1fae5; color:#047857; } .put { background:#fef3c7; color:#b45309; } .del { background:#fee2e2; color:#b91c1c; }
+  .path { font-family:Consolas, "Cascadia Mono", ui-monospace, monospace; font-size:13px; white-space:nowrap; }
+  .s { display:inline-block; font:700 12px/1 Consolas, ui-monospace, monospace; padding:5px 7px; border-radius:6px; }
+  .s2 { background:#d1fae5; color:#047857; } .s400 { background:#fef3c7; color:#b45309; } .s4a { background:#ede9fe; color:#6d28d9; }
+  .ck { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#d1fae5; color:#047857; font-weight:800; font-size:13px; }
+  .why { color:var(--muted); font-size:13px; }
+  tr.muted td { color:#94a3b8; }
+  tr.muted .m, tr.muted .s, tr.muted code { opacity:.6; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#94a3b8; }
+  .test-head { display:flex; gap:14px; align-items:center; margin-bottom:10px; }
+  .num { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--blue); color:#fff; font-weight:800; }
+  .test-head h3 { margin:0; font-size:17px; }
+  .meta { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  .pass { margin-left:auto; background:#d1fae5; color:#047857; font-weight:800; font-size:13px; border-radius:999px; padding:6px 12px; white-space:nowrap; }
+  .how { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  .how p { margin:0 0 10px; }
+  pre { margin:0; background:#0f172a; color:#e2e8f0; border-radius:12px; padding:14px 16px; overflow-x:auto; font:12.5px/1.6 Consolas, "Cascadia Mono", ui-monospace, monospace; }
+  pre .c { color:#94a3b8; } pre .k { color:#93c5fd; } pre .t { color:#86efac; }
+  .legend { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; }
+  .legend div { border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13px; }
+  .legend .s { margin-bottom:6px; }
+  .tip { margin:12px 0 0; padding:10px 14px; background:#eff6ff; border-radius:10px; font-size:14px; }
+  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:22px; }
+  @media (max-width: 860px) { .tiles { grid-template-columns:repeat(3, 1fr); } .how, .legend { grid-template-columns:1fr; } }
+  @media print { body { background:#fff; } .hero, .num, .m, .s, .ck, .verdict, .pass, pre { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <defs><linearGradient id="bsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs>
+        <rect width="48" height="48" rx="13" fill="url(#bsg)"/>
+        <path d="M12.5 25.5 20 33 35.5 16.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M38 5.5 39.5 9.5 43.5 11 39.5 12.5 38 16.5 36.5 12.5 32.5 11 36.5 9.5Z" fill="#bfdbfe"/>
+      </svg>
+      <div>
+        <p class="eyebrow">Bluestreak · Playwright + TypeScript</p>
+        <h1>API Test Report</h1>
+        <p class="sub">The 4 API tests from the latest full run: 23 Dec 2026, 03:40 IST · Playwright 1.66.0. Results come from that run; nothing was re-run.</p>
+      </div>
+    </div>
+    <div class="verdict">✓ 4 / 4 passed</div>
+  </header>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><span>API tests</span><b>4</b></div>
+    <div class="tile good"><span>Passed</span><b>4</b></div>
+    <div class="tile"><span>Failed</span><b>0</b></div>
+    <div class="tile"><span>Flaky</span><b>0</b></div>
+    <div class="tile"><span>Requests sent</span><b>32</b></div>
+    <div class="tile"><span>Total time</span><b>4.7 s</b></div>
+  </section>
+
+  <section class="card">
+    <h2>What the 4 API tests prove</h2>
+    <div class="scroll">
+      <table class="prove">
+        <thead><tr><th>Test type</th><th>Simple meaning</th><th>What we sent</th><th>Expected</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Authentication</td><td>Are you logged in?</td><td><code>GET /api/me</code> and <code>GET /api/habits/:userId</code> with no token</td><td><span class="s s4a">401</span> Unauthorized</td><td><span class="ck">✓</span> Passed</td></tr>
+          <tr><td>Authorization</td><td>Are you allowed to touch this?</td><td>User B's token on User A's habits, history and account (7 requests)</td><td><span class="s s4a">403</span> Forbidden</td><td><span class="ck">✓</span> Passed</td></tr>
+          <tr><td>Input validation</td><td>Is the data sensible?</td><td>Empty habit name, an 81-character name, schedule day 9, an invalid habit id, a rest day in 2099</td><td><span class="s s400">400</span> Bad Request</td><td><span class="ck">✓</span> Passed</td></tr>
+          <tr><td>Business rule</td><td>Does the app follow its own rules?</td><td>3 rest days in the same month (the limit is 2)</td><td><span class="s s2">200</span> <span class="s s2">200</span> then <span class="s s400">400</span></td><td><span class="ck">✓</span> Passed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How the requests are sent</h2>
+    <div class="how">
+      <div>
+        <p>Playwright's built-in API client, <code>APIRequestContext</code>, sends each request from the test straight to the Express REST API at <code>http://localhost:5000/api</code>. The tests never open or click anything in the app.</p>
+        <p>The login token goes in the <code>Authorization: Bearer &lt;token&gt;</code> header. Each test signs up its own throwaway account (<code>e2e+…@bluestreak.test</code>) and deletes it afterwards, so no test data is left behind.</p>
+        <p>Then <code>expect(...)</code> checks the status code the server sent back.</p>
+      </div>
+<pre><span class="c">// Simplified from tests/fixtures.ts</span>
+<span class="k">const</span> res = <span class="k">await</span> request.fetch(<span class="t">`http://localhost:5000/api${path}`</span>, {
+  method,                       <span class="c">// GET, POST, PUT or DELETE</span>
+  headers: { Authorization: <span class="t">`Bearer ${token}`</span> },
+  data                          <span class="c">// the JSON body</span>
+});
+expect(res.status()).toBe(<span class="t">403</span>);</pre>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="test-head">
+      <span class="num">1</span>
+      <div><h3>Requests without a token are refused</h3><p class="meta">Authentication · api.spec.ts · 755 ms · passed on the first try</p></div>
+      <span class="pass">✓ Passed</span>
+    </div>
+    <div class="scroll">
+      <table class="req sent">
+        <thead><tr><th>Step</th><th>Request</th><th>Sent as</th><th>Body</th><th>Expected</th><th></th></tr></thead>
+        <tbody>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/auth/register</span></td><td>No token needed</td><td>A new throwaway account</td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr><td>1</td><td><span class="m get">GET</span><span class="path">/api/habits/{userId}</span></td><td>No token</td><td>-</td><td><span class="s s4a">401</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>2</td><td><span class="m get">GET</span><span class="path">/api/me</span></td><td>No token</td><td>-</td><td><span class="s s4a">401</span></td><td><span class="ck">✓</span></td></tr>
+          <tr class="muted"><td><span class="tag">Cleanup</span></td><td><span class="m del">DELETE</span><span class="path">/api/users/{userId}</span></td><td>Own token</td><td>-</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="test-head">
+      <span class="num">2</span>
+      <div><h3>Another user cannot read, change or delete someone else's data</h3><p class="meta">Authorization · api.spec.ts · 1.98 s · passed on the first try</p></div>
+      <span class="pass">✓ Passed</span>
+    </div>
+    <div class="scroll">
+      <table class="req sent">
+        <thead><tr><th>Step</th><th>Request</th><th>Sent as</th><th>Body</th><th>Expected</th><th></th></tr></thead>
+        <tbody>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/auth/register</span> ×2</td><td>No token needed</td><td>User A (the owner) and User B (the intruder)</td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/habits</span></td><td>User A</td><td><code>{ "name": "Private habit" }</code></td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr><td>1</td><td><span class="m get">GET</span><span class="path">/api/habits/{A's id}</span></td><td>User B</td><td>-</td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>2</td><td><span class="m get">GET</span><span class="path">/api/history/{A's id}</span></td><td>User B</td><td>-</td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>3</td><td><span class="m put">PUT</span><span class="path">/api/habits/{habitId}</span></td><td>User B</td><td><code>{ "name": "Hacked" }</code></td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>4</td><td><span class="m post">POST</span><span class="path">/api/habits/{habitId}/pause</span></td><td>User B</td><td>-</td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>5</td><td><span class="m post">POST</span><span class="path">/api/habits/checkin</span></td><td>User B</td><td><code>{ "habitId": "{habitId}" }</code></td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>6</td><td><span class="m del">DELETE</span><span class="path">/api/habits/{habitId}</span></td><td>User B</td><td>-</td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>7</td><td><span class="m del">DELETE</span><span class="path">/api/users/{A's id}</span></td><td>User B</td><td>-</td><td><span class="s s4a">403</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>8</td><td><span class="m post">POST</span><span class="path">/api/habits/reorder</span></td><td>User B</td><td><code>{ "items": [{ "id": "{habitId}", "timeOfDay": "evening" }] }</code></td><td><span class="why">Ignored</span></td><td></td></tr>
+          <tr><td>9</td><td><span class="m get">GET</span><span class="path">/api/habits/{A's id}</span></td><td>User A</td><td>-</td><td><span class="why">Habit still "anytime"</span></td><td><span class="ck">✓</span></td></tr>
+          <tr class="muted"><td><span class="tag">Cleanup</span></td><td><span class="m del">DELETE</span><span class="path">/api/users/{id}</span> ×2</td><td>Own tokens</td><td>Both accounts deleted</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="test-head">
+      <span class="num">3</span>
+      <div><h3>Bad input is rejected with 400, not a server error</h3><p class="meta">Input validation · api.spec.ts · 734 ms · passed on the first try</p></div>
+      <span class="pass">✓ Passed</span>
+    </div>
+    <div class="scroll">
+      <table class="req">
+        <thead><tr><th>Step</th><th>Request</th><th>Body</th><th>Why it's wrong</th><th>Expected</th><th></th></tr></thead>
+        <tbody>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/auth/register</span></td><td>A new throwaway account</td><td></td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr><td>1</td><td><span class="m post">POST</span><span class="path">/api/habits</span></td><td><code>{ "name": "" }</code></td><td class="why">A habit needs a name</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>2</td><td><span class="m post">POST</span><span class="path">/api/habits</span></td><td><code>{ "name": "xxxx…x" }</code></td><td class="why">81 characters; the limit is 80</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>3</td><td><span class="m post">POST</span><span class="path">/api/habits</span></td><td><code>{ "name": "Ok", "scheduleDays": [9] }</code></td><td class="why">Days run 1 to 7 (Mon to Sun)</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>4</td><td><span class="m post">POST</span><span class="path">/api/habits/checkin</span></td><td><code>{ "habitId": "nope" }</code></td><td class="why">Not a valid habit id</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>5</td><td><span class="m post">POST</span><span class="path">/api/rest-days</span></td><td><code>{ "localDate": "2099-01-01" }</code></td><td class="why">Only today or the last 7 days are allowed</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr class="muted"><td><span class="tag">Cleanup</span></td><td><span class="m del">DELETE</span><span class="path">/api/users/{userId}</span></td><td>-</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tip">Every one of these got a clear 400 answer. None of them crashed the server with a 500.</p>
+  </section>
+
+  <section class="card">
+    <div class="test-head">
+      <span class="num">4</span>
+      <div><h3>Only 2 rest days per month are allowed</h3><p class="meta">Business rule · api.spec.ts · 1.25 s · passed on the first try</p></div>
+      <span class="pass">✓ Passed</span>
+    </div>
+    <div class="scroll">
+      <table class="req">
+        <thead><tr><th>Step</th><th>Request</th><th>Body</th><th>What it means</th><th>Expected</th><th></th></tr></thead>
+        <tbody>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/auth/register</span></td><td>-</td><td>A new throwaway account</td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m post">POST</span><span class="path">/api/habits</span></td><td><code>{ "name": "Run" }</code></td><td>One habit to track</td><td><span class="s s2">201</span></td><td></td></tr>
+          <tr class="muted"><td><span class="tag">Setup</span></td><td><span class="m get">GET</span><span class="path">/api/habits/{userId}</span></td><td>-</td><td>Reads the user's local "today" (23 Dec)</td><td><span class="s s2">200</span></td><td></td></tr>
+          <tr><td>1</td><td><span class="m post">POST</span><span class="path">/api/rest-days</span></td><td><code>{ "localDate": "2026-12-23" }</code></td><td class="why">1st rest day of the month</td><td><span class="s s2">200</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>2</td><td><span class="m post">POST</span><span class="path">/api/rest-days</span></td><td><code>{ "localDate": "2026-12-22" }</code></td><td class="why">2nd rest day of the month</td><td><span class="s s2">200</span></td><td><span class="ck">✓</span></td></tr>
+          <tr><td>3</td><td><span class="m post">POST</span><span class="path">/api/rest-days</span></td><td><code>{ "localDate": "2026-12-21" }</code></td><td class="why">3rd one: refused, and the message mentions "rest days"</td><td><span class="s s400">400</span></td><td><span class="ck">✓</span></td></tr>
+          <tr class="muted"><td><span class="tag">Cleanup</span></td><td><span class="m del">DELETE</span><span class="path">/api/users/{userId}</span></td><td>-</td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Status codes in this report</h2>
+    <div class="legend">
+      <div><span class="s s2">200</span><br><b>OK</b>: it worked.</div>
+      <div><span class="s s2">201</span><br><b>Created</b>: it worked and made something new.</div>
+      <div><span class="s s400">400</span><br><b>Bad Request</b>: the input is wrong or breaks a rule.</div>
+      <div><span class="s s4a">401</span><br><b>Unauthorized</b>: not signed in (no token, or a bad one).</div>
+      <div><span class="s s4a">403</span><br><b>Forbidden</b>: signed in, but not allowed to touch this.</div>
+    </div>
+    <p class="tip"><b>401 vs 403:</b> 401 means "Who are you?" (authentication). 403 means "I know who you are, but you can't do that" (authorization).</p>
+  </section>
+
+  <footer>
+    Source: the latest full run on 23 Dec 2026 (36 tests, 36 passed, 0 flaky, 66 s), published in <code>e2e/latest-run/</code>.<br>
+    Code: <code>e2e/api-tests/api.spec.ts</code> · Run only these 4: <code>cd e2e</code> then <code>npm run test:api</code>
+  </footer>
+
+</main>
+</body>
+</html>
